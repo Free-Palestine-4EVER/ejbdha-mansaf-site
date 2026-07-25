@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import { menuCard, alt } from '../data/photos';
+import { tray, telHref, t, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const isAr = lang === 'ar';
+const arDigits = (s: string) => s.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+---
+
+<section class="tr section on-cream" id="tray">
+  <div class="tr__grid wrap">
+    <aside class="tr__aside">
+      <div class="tr__stick">
+        <span class="tr__rim" aria-hidden="true"></span>
+        <p class="eyebrow rv" data-rv>{c.tray.eyebrow}</p>
+        <h2 class="h2 tr__h2 rv" data-rv>{c.tray.title}</h2>
+        <p class="tr__note rv" data-rv>
+          {c.tray.note.split('07 9392 5555').map((part, i) => (
+            <>
+              {i > 0 && <a class="tr__tel" href={telHref} dir="ltr">07 9392 5555</a>}
+              {part}
+            </>
+          ))}
+        </p>
+        <a class="btn tr__cta rv" data-rv href={telHref} data-magnetic>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          {c.tray.cta}
+        </a>
+
+        <figure class="tr__card rv" data-rv>
+          <Image
+            src={menuCard}
+            alt={alt.menuCard[lang]}
+            widths={[300, 520, 800]}
+            sizes="(min-width: 900px) 24vw, 60vw"
+            loading="lazy"
+            format="webp"
+          />
+          <figcaption>{c.tray.cardCaption}</figcaption>
+        </figure>
+      </div>
+    </aside>
+
+    <ol class="tr__list" data-rv-group>
+      {tray.map((item) => (
+        <li class="tr__row rv">
+          <span class="tr__n num">{isAr ? arDigits(item.n) : item.n}</span>
+          <span class="tr__body">
+            <span class="tr__name">{isAr ? item.ar : item.en}</span>
+            <span class="tr__alt">{isAr ? item.en : item.ar}</span>
+            <span class="tr__desc">{isAr ? item.arDesc : item.enDesc}</span>
+          </span>
+          <span class="tr__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 15h16M6 15a6 6 0 0 1 12 0"/><path d="M3 18h18"/></svg>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .tr { overflow: clip; }
+  .tr__grid { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+  @media (min-width: 900px) {
+    .tr__grid { grid-template-columns: 0.72fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  }
+  .tr__stick { position: relative; }
+  @media (min-width: 900px) {
+    .tr__stick { position: sticky; top: clamp(5rem, 12vh, 8rem); }
+  }
+  .tr__rim {
+    position: absolute; z-index: 0;
+    inset-inline-start: -18%; top: -14%;
+    width: 128%; aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, var(--accent-deep) 20%, transparent);
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .tr__stick > *:not(.tr__rim) { position: relative; z-index: 1; }
+  .tr__h2 { max-width: 12ch; }
+  .tr__note {
+    margin: 1.1rem 0 1.6rem;
+    font-size: 0.88rem; line-height: 1.7;
+    color: var(--accent-deep);
+    max-width: 40ch;
+    padding-inline-start: 0.9rem;
+    border-inline-start: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  [dir='rtl'] .tr__note { line-height: 1.95; }
+  .tr__tel {
+    display: inline-block; white-space: nowrap;
+    font-weight: 500; text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-thickness: 1px;
+  }
+  .tr__cta { --btn-bg: var(--accent); }
+  .tr__cta::before { background: var(--ink); }
+  .tr__cta:hover { color: var(--surface); }
+
+  .tr__card {
+    margin: clamp(2rem, 4vh, 3rem) 0 0;
+    width: min(100%, 300px);
+    transform: rotate(-2.6deg);
+    transition: transform 0.6s var(--ease);
+  }
+  [dir='rtl'] .tr__card { transform: rotate(2.6deg); }
+  .tr__card:hover { transform: rotate(0deg) scale(1.02); }
+  .tr__card :global(img) {
+    width: 100%; height: auto; border-radius: 4px;
+    box-shadow: 0 26px 50px -26px rgba(36, 28, 20, 0.55);
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  .tr__card figcaption {
+    margin-block-start: 0.6rem;
+    font-size: var(--fs-meta); letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+
+  .tr__list { list-style: none; margin: 0; padding: 0; }
+  .tr__row {
+    position: relative; isolation: isolate;
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: start; gap: clamp(0.9rem, 2.2vw, 1.8rem);
+    padding: clamp(1.1rem, 2.4vw, 1.7rem) clamp(0.7rem, 1.6vw, 1.3rem);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  .tr__row:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+  .tr__row::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: var(--ink);
+    transform: scaleX(0); transform-origin: inline-start;
+    transition: transform 0.55s var(--ease);
+  }
+  .tr__row:hover::before { transform: scaleX(1); }
+  .tr__row > * { transition: color 0.4s ease, transform 0.5s var(--ease); }
+  .tr__row:hover .tr__name { color: var(--surface); transform: translateX(6px); }
+  [dir='rtl'] .tr__row:hover .tr__name { transform: translateX(-6px); }
+  .tr__row:hover .tr__alt, .tr__row:hover .tr__desc { color: color-mix(in srgb, var(--surface) 72%, transparent); }
+  .tr__row:hover .tr__n { color: var(--accent-2); }
+  .tr__row:hover .tr__mark { color: var(--accent-2); opacity: 1; transform: rotate(-8deg) scale(1.08); }
+
+  .tr__n {
+    font-size: clamp(0.9rem, 1.1vw, 1.15rem);
+    color: color-mix(in srgb, var(--ink) 38%, transparent);
+    padding-block-start: 0.35em;
+  }
+  .tr__body { display: block; }
+  .tr__name {
+    display: block;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 60, 'wght' 600, 'SOFT' 24, 'WONK' 1;
+    font-size: clamp(1.35rem, 2.2vw, 2.1rem);
+    line-height: 1.15; letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  [dir='rtl'] .tr__name {
+    font-family: var(--font-ar);
+    font-variation-settings: 'wght' 600;
+    letter-spacing: 0; line-height: 1.5;
+  }
+  .tr__alt {
+    display: block; margin-block-start: 0.15rem;
+    font-size: 0.82rem; letter-spacing: 0.1em;
+    color: var(--accent-deep);
+  }
+  .tr__desc {
+    display: block; margin-block-start: 0.5rem;
+    font-size: 0.95rem; color: var(--ink-dim); max-width: 46ch;
+  }
+  .tr__mark { color: var(--ink); opacity: 0.22; padding-block-start: 0.3em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tr__row::before, .tr__row > *, .tr__card { transition-duration: 0.2s; }
+  }
+</style>

@@ -1,0 +1,326 @@
+---
+import { Image } from 'astro:assets';
+import { trayHero, alt } from '../data/photos';
+import { facts, telHref, waHref, t, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const isAr = lang === 'ar';
+---
+
+<section class="hero grain" id="top">
+  <div class="hero__spot" data-spot aria-hidden="true"></div>
+
+  <div class="hero__grid">
+    <div class="hero__type">
+      <p class="eyebrow hero__eyebrow">{c.hero.eyebrow}</p>
+
+      <h1 class="hero__h1">
+        <span class="sr">{c.name} — {c.category}</span>
+        <span class="hero__bigwrap" aria-hidden="true">
+          <span class={isAr ? 'hero__big display-ar' : 'hero__big display'}>{c.hero.big}</span>
+          <span class="hero__small">{c.hero.small}</span>
+        </span>
+        <span class="hero__step" aria-hidden="true">{isAr ? 'EJBDHA MANSAF' : 'إجبدها منسف'}</span>
+      </h1>
+
+      <p class="hero__line">{c.hero.line}</p>
+      <p class="hero__sub lead">{c.hero.sub}</p>
+
+      <div class="hero__cta">
+        <a class="btn" href={telHref} data-magnetic>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          {c.hero.call} · {facts.phoneLocal}
+        </a>
+        <a class="btn btn-ghost" href={waHref(lang)} target="_blank" rel="noopener" data-magnetic>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6 0l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.2 1.4z"/></svg>
+          {c.hero.whatsapp}
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero__media">
+      <div class="hero__arch">
+        <Image
+          class="hero__img"
+          src={trayHero}
+          alt={alt.trayHero[lang]}
+          widths={[560, 900, 1400]}
+          sizes="(min-width: 900px) 44vw, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+        />
+        <span class="hero__archline" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero__badge">
+        <span class="hero__badge-num num">{c.ratingDisplay}</span>
+        <span class="hero__badge-stars" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <svg width="11" height="11" viewBox="0 0 24 24" fill={i < 4 ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>
+          ))}
+        </span>
+        <span class="hero__badge-cap">{c.reviewCountDisplay} {c.hero.reviewsLabel} · {c.hero.ratingLabel}</span>
+      </div>
+    </figure>
+  </div>
+
+  <a class="hero__scroll" href="#pour" aria-label={c.hero.scroll}>
+    <span>{c.hero.scroll}</span>
+    <i aria-hidden="true"></i>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: clamp(6.5rem, 14vh, 9rem) clamp(3.5rem, 8vh, 6rem);
+    overflow: clip;
+    background:
+      radial-gradient(120% 80% at 78% 8%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
+      linear-gradient(180deg, var(--bg-2), var(--bg) 72%);
+  }
+  .hero__spot {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 40%), color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%);
+    transition: opacity 0.6s var(--ease);
+  }
+  .hero__grid {
+    position: relative; z-index: 3;
+    width: min(100% - (var(--pad) * 2), 1400px); margin-inline: auto;
+    display: grid; gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero__grid { grid-template-columns: 62fr 38fr; gap: clamp(1rem, 3vw, 3rem); }
+  }
+
+  .hero__type { position: relative; z-index: 4; }
+  .hero__eyebrow { margin: 0 0 clamp(1rem, 2.4vh, 1.8rem); }
+
+  .hero__h1 { margin: 0; }
+  /* only the display word bleeds past the leading viewport edge — the rest of
+     the column stays on the grid so no reading copy is ever clipped */
+  /* inline-block so it hugs the word — the companion word can then be anchored
+     to the display word's own end letter instead of the column's edge */
+  .hero__bigwrap { display: inline-block; position: relative; }
+  @media (min-width: 700px) {
+    .hero__bigwrap { margin-inline-start: clamp(-3.5rem, -4vw, -1.5rem); }
+  }
+  .hero__big {
+    display: block;
+    font-size: var(--fs-display);
+    color: var(--text);
+    text-transform: uppercase;
+  }
+  [dir='rtl'] .hero__big { text-transform: none; font-size: clamp(3.8rem, 9.5vw + 0.5rem, 9.5rem); }
+  .hero__small {
+    position: absolute; inset-inline-end: 0; bottom: 0.04em;
+    transform: translateX(26%);
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 96, 'wght' 300, 'SOFT' 40, 'WONK' 1;
+    font-style: italic;
+    font-size: calc(var(--fs-display) * 0.3);
+    color: var(--accent);
+    line-height: 1;
+    pointer-events: none;
+  }
+  [dir='rtl'] .hero__small {
+    font-family: var(--font-ar); font-style: normal;
+    font-variation-settings: 'wght' 300;
+    font-size: calc(var(--fs-display) * 0.26);
+    inset-inline-end: auto; inset-inline-start: 0;
+    bottom: -0.08em;
+    transform: translateX(-30%);
+  }
+  .hero__step {
+    display: block; text-align: end;
+    margin-block-start: clamp(0.4rem, 1.4vh, 1rem);
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 40, 'wght' 500, 'SOFT' 30;
+    font-size: clamp(0.95rem, 1.6vw, 1.6rem);
+    letter-spacing: 0.22em;
+    color: var(--accent-2);
+    white-space: nowrap;
+  }
+  [dir='rtl'] .hero__step {
+    font-family: var(--font-ar); letter-spacing: 0.02em;
+    font-variation-settings: 'wght' 500;
+  }
+  @media (min-width: 900px) {
+    .hero__step { padding-inline-end: clamp(0rem, 4vw, 5rem); }
+  }
+
+  .hero__line {
+    margin: clamp(1.4rem, 3.5vh, 2.6rem) 0 0;
+    font-size: clamp(1.15rem, 1.5vw + 0.6rem, 1.85rem);
+    font-weight: 400; line-height: 1.4; color: var(--text);
+    max-width: 22ch; text-wrap: balance;
+  }
+  [dir='rtl'] .hero__line { line-height: 1.6; max-width: 20ch; }
+  .hero__sub { margin: 0.9rem 0 0; max-width: 40ch; }
+  .hero__cta {
+    display: flex; flex-wrap: wrap; gap: 0.7rem;
+    margin-block-start: clamp(1.6rem, 3.5vh, 2.4rem);
+  }
+
+  /* media: arch mask, bleeding off the top + trailing edge, rotated */
+  .hero__media { position: relative; margin: 0; z-index: 2; }
+  .hero__arch {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 50% 50% 10px 10px / 34% 34% 10px 10px;
+    transform: rotate(-2.5deg);
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+  }
+  [dir='rtl'] .hero__arch { transform: rotate(2.5deg); }
+  @media (min-width: 900px) {
+    .hero__media {
+      margin-block-start: -6vh;
+      margin-inline-end: calc(var(--pad) * -1 - 2vw);
+      margin-inline-start: clamp(1rem, 4vw, 4rem);
+    }
+    .hero__arch { aspect-ratio: 4 / 5.4; }
+  }
+  .hero__img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform-origin: 58% 46%;
+    animation: kb 34s var(--ease-io) infinite alternate;
+    filter: saturate(1.05) contrast(1.04);
+  }
+  @keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.11); } }
+  .hero__arch::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(200deg, transparent 40%, color-mix(in srgb, var(--bg) 78%, transparent));
+  }
+  .hero__archline {
+    position: absolute; inset: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
+    border-radius: 50% 50% 6px 6px / 34% 34% 6px 6px;
+    pointer-events: none;
+  }
+
+  .hero__badge {
+    position: absolute; z-index: 5;
+    bottom: clamp(-1rem, -2vh, 0rem);
+    inset-inline-start: clamp(-0.5rem, -3vw, -2.5rem);
+    display: grid; justify-items: center; gap: 0.15rem;
+    padding: clamp(0.9rem, 2vw, 1.3rem) clamp(1rem, 2.2vw, 1.5rem);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent);
+    border-radius: 48% 48% 18px 18px / 44% 44% 18px 18px;
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
+  }
+  .hero__badge-num { font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--text); }
+  .hero__badge-stars { display: flex; gap: 2px; color: var(--accent-2); }
+  .hero__badge-cap {
+    font-size: 0.66rem; letter-spacing: 0.08em; color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .hero__scroll {
+    position: relative; z-index: 3;
+    width: min(100% - (var(--pad) * 2), 1400px); margin: clamp(2rem, 5vh, 3.5rem) auto 0;
+    display: flex; align-items: center; gap: 0.6rem;
+    text-decoration: none; color: var(--text-dim);
+    font-size: var(--fs-meta); letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  [dir='rtl'] .hero__scroll { text-transform: none; letter-spacing: 0.06em; }
+  .hero__scroll i {
+    display: block; width: 44px; height: 1px; background: var(--accent-2);
+    transform-origin: inline-start; animation: pull 2.4s var(--ease-io) infinite;
+  }
+  @keyframes pull { 0%, 100% { transform: scaleX(0.4); } 50% { transform: scaleX(1); } }
+
+  /* pre-animation state, only when JS is running (no-js keeps everything visible) */
+  html:not(.no-js) .hero__eyebrow,
+  html:not(.no-js) .hero__big,
+  html:not(.no-js) .hero__small,
+  html:not(.no-js) .hero__step,
+  html:not(.no-js) .hero__line,
+  html:not(.no-js) .hero__sub,
+  html:not(.no-js) .hero__cta,
+  html:not(.no-js) .hero__scroll,
+  html:not(.no-js) .hero__badge,
+  html:not(.no-js) .hero__arch { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__img { animation-duration: 60s; }
+    .hero__scroll i { animation: none; transform: scaleX(1); }
+  }
+</style>
+
+<script>
+  import { animate, scroll } from 'motion';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* entrance choreography — one sequence, staggered by hand for full control */
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero) {
+    const dur = reduce ? 0.28 : 0.95;
+    const steps: Array<[string, Record<string, unknown>, number]> = [
+      ['.hero__eyebrow', { opacity: [0, 1], x: [reduce ? 0 : -18, 0] }, 0],
+      ['.hero__big', { opacity: [0, 1], y: [reduce ? 8 : 46, 0] }, 0.08],
+      ['.hero__small', { opacity: [0, 1], scale: [reduce ? 1 : 0.82, 1] }, 0.34],
+      ['.hero__step', { opacity: [0, 1], y: [reduce ? 6 : 16, 0] }, 0.42],
+      ['.hero__line', { opacity: [0, 1], y: [reduce ? 6 : 20, 0] }, 0.5],
+      ['.hero__sub', { opacity: [0, 1], y: [reduce ? 6 : 20, 0] }, 0.58],
+      ['.hero__cta', { opacity: [0, 1], y: [reduce ? 6 : 20, 0] }, 0.66],
+      ['.hero__scroll', { opacity: [0, 1] }, 0.8],
+    ];
+    for (const [sel, kf, delay] of steps) {
+      const el = hero.querySelector<HTMLElement>(sel);
+      if (el) animate(el, kf as any, { duration: dur, delay: reduce ? delay * 0.35 : delay, ease: [0.22, 1, 0.36, 1] });
+    }
+    const arch = hero.querySelector<HTMLElement>('.hero__arch');
+    if (arch) {
+      animate(
+        arch,
+        { opacity: [0, 1], clipPath: ['inset(100% 0 0 0)', 'inset(0% 0 0 0)'] },
+        { duration: reduce ? 0.3 : 1.25, delay: reduce ? 0.05 : 0.2, ease: [0.22, 1, 0.36, 1] }
+      );
+    }
+    const badge = hero.querySelector<HTMLElement>('.hero__badge');
+    if (badge) {
+      animate(badge, { opacity: [0, 1], scale: [reduce ? 1 : 0.7, 1] }, { duration: reduce ? 0.25 : 0.8, delay: reduce ? 0.1 : 1.1, ease: [0.34, 1.56, 0.64, 1] });
+    }
+  }
+
+  /* parallax: media drifts against the type block (transform only) */
+  const media = document.querySelector<HTMLElement>('.hero__media');
+  const typeCol = document.querySelector<HTMLElement>('.hero__type');
+  if (hero && media && typeCol) {
+    const travel = reduce ? 0 : 1;
+    scroll(
+      (progress: number) => {
+        media.style.transform = `translate3d(0, ${progress * 90 * travel}px, 0)`;
+        typeCol.style.transform = `translate3d(0, ${progress * -34 * travel}px, 0)`;
+        typeCol.style.opacity = String(Math.max(0, 1 - progress * 1.15));
+      },
+      { target: hero, offset: ['start start', 'end start'] }
+    );
+  }
+
+  /* desktop-only spotlight follow */
+  const spot = document.querySelector<HTMLElement>('[data-spot]');
+  if (spot && hero && fine) {
+    hero.addEventListener('pointerenter', () => { spot.style.opacity = '1'; });
+    hero.addEventListener('pointerleave', () => { spot.style.opacity = '0'; });
+    hero.addEventListener(
+      'pointermove',
+      (e: PointerEvent) => {
+        const r = hero.getBoundingClientRect();
+        spot.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+        spot.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+      },
+      { passive: true }
+    );
+  }
+</script>

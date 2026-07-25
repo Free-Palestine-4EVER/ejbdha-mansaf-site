@@ -1,0 +1,191 @@
+---
+import { craft, t, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const isAr = lang === 'ar';
+
+const icons: Record<string, string> = {
+  jameed: 'M8 3h8l-1 4 2 3v8a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-8l2-3z',
+  tray: 'M2 15h20M4 15a8 8 0 0 1 16 0M12 4v3',
+  hours: 'M12 7v5l3 2',
+};
+---
+
+<section class="wy section on-cream" id="why">
+  <div class="wrap">
+    <header class="wy__head" data-rv-group>
+      <p class="eyebrow rv">{c.why.eyebrow}</p>
+      <h2 class="h2 wy__h2 rv">{c.why.title}</h2>
+    </header>
+
+    <div class="wy__stats" data-rv-group data-counters>
+      <div class="wy__stat wy__stat--ring rv">
+        <svg class="wy__ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(36,28,20,0.13)" stroke-width="9" />
+          <circle
+            class="wy__ringarc" data-ring
+            cx="100" cy="100" r="86" fill="none"
+            stroke="#A4441A" stroke-width="9" stroke-linecap="round"
+            stroke-dasharray="540.35" stroke-dashoffset="540.35"
+            transform="rotate(-90 100 100)"
+          />
+        </svg>
+        <span class="wy__ringtxt">
+          <b class="num" data-count-to="4.8" data-decimals="1">{isAr ? '٠٫٠' : '0.0'}</b>
+          <i>{c.why.ratingCap}</i>
+        </span>
+      </div>
+
+      <div class="wy__stat rv">
+        <b class="wy__big num" data-count-to="1758">0</b>
+        <i class="wy__cap">{c.why.reviewsCap}</i>
+      </div>
+
+      <div class="wy__stat rv">
+        <b class="wy__big num">{c.why.hoursBig}</b>
+        <i class="wy__cap">{c.why.hoursCap}</i>
+      </div>
+    </div>
+
+    <div class="wy__cards" data-rv-group>
+      {craft.map((k) => (
+        <article class="wy__card rv">
+          <span class="wy__ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              {k.key === 'hours' && <circle cx="12" cy="12" r="9" />}
+              <path d={icons[k.key]} />
+            </svg>
+          </span>
+          <h3 class="wy__ct">{isAr ? k.ar.t : k.en.t}</h3>
+          <p class="wy__cd">{isAr ? k.ar.d : k.en.d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wy { background: var(--surface-2); }
+  .wy__head { max-width: 46ch; }
+  .wy__h2 { max-width: 16ch; }
+
+  .wy__stats {
+    display: grid; gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-block: clamp(2.5rem, 6vh, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 760px) { .wy__stats { grid-template-columns: auto 1fr 1fr; } }
+
+  .wy__stat--ring { position: relative; width: clamp(180px, 30vw, 240px); aspect-ratio: 1; display: grid; place-items: center; }
+  .wy__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wy__ringarc { will-change: stroke-dashoffset; }
+  .wy__ringtxt { display: grid; justify-items: center; gap: 0.2rem; text-align: center; }
+  .wy__ringtxt b { font-size: clamp(2.6rem, 6vw, 4rem); color: var(--ink); }
+  .wy__ringtxt i {
+    font-style: normal; font-size: var(--fs-meta); letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent-deep); max-width: 14ch;
+  }
+  [dir='rtl'] .wy__ringtxt i { text-transform: none; letter-spacing: 0.02em; font-size: 0.78rem; }
+
+  .wy__stat { position: relative; }
+  .wy__big {
+    display: block;
+    font-size: clamp(3.4rem, 9vw, 6.5rem);
+    color: var(--ink);
+  }
+  .wy__cap {
+    display: block; font-style: normal; margin-block-start: 0.4rem;
+    font-size: var(--fs-meta); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-dim); max-width: 20ch;
+  }
+  [dir='rtl'] .wy__cap { text-transform: none; letter-spacing: 0.02em; font-size: 0.88rem; }
+
+  .wy__cards { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+  @media (min-width: 800px) { .wy__cards { grid-template-columns: repeat(3, 1fr); } }
+  .wy__card {
+    position: relative; isolation: isolate;
+    padding: clamp(1.6rem, 3vw, 2.3rem) clamp(1.3rem, 2.4vw, 1.9rem) clamp(1.6rem, 3vw, 2.2rem);
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: 49% 49% 12px 12px / 26% 26% 12px 12px;
+    transition: transform 0.55s var(--ease), border-color 0.5s ease;
+  }
+  .wy__card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 34px 60px -32px rgba(36, 28, 20, 0.55);
+    opacity: 0; transition: opacity 0.55s var(--ease);
+  }
+  .wy__card:hover { transform: translateY(-8px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .wy__card:hover::before { opacity: 1; }
+  .wy__ico {
+    display: grid; place-items: center; width: 46px; height: 46px;
+    margin-inline: auto; margin-block-end: 1rem;
+    border-radius: 999px; color: var(--accent-deep);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    transition: transform 0.55s var(--ease), background 0.4s ease, color 0.4s ease;
+  }
+  .wy__card:hover .wy__ico { transform: rotate(-10deg) scale(1.06); background: var(--accent); color: var(--btn-ink); }
+  .wy__ct {
+    margin: 0; text-align: center;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 40, 'wght' 650, 'SOFT' 24;
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.25; color: var(--ink);
+  }
+  [dir='rtl'] .wy__ct { font-family: var(--font-ar); font-variation-settings: 'wght' 600; line-height: 1.5; }
+  .wy__cd { margin: 0.7rem 0 0; text-align: center; font-size: 0.95rem; color: var(--ink-dim); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wy__card, .wy__ico, .wy__card::before { transition-duration: 0.2s; }
+  }
+</style>
+
+<script>
+  import { animate, inView } from 'motion';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isAr = document.documentElement.lang === 'ar';
+  const toArabic = (s: string) => s.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]).replace(/\./g, '٫');
+
+  const group = document.querySelector<HTMLElement>('[data-counters]');
+  if (group) {
+    inView(
+      group,
+      () => {
+        const dur = reduce ? 0.25 : 1.9;
+
+        group.querySelectorAll<HTMLElement>('[data-count-to]').forEach((el) => {
+          const target = Number(el.dataset.countTo || '0');
+          const decimals = Number(el.dataset.decimals || '0');
+          animate(0, target, {
+            duration: dur,
+            ease: [0.16, 1, 0.3, 1],
+            onUpdate: (v: number) => {
+              // Arabic view runs the count unseparated (١٧٥٨); a Latin thousands
+              // comma inside Arabic-Indic digits reads as a decimal mark.
+              const s = decimals
+                ? v.toFixed(decimals)
+                : isAr
+                  ? String(Math.round(v))
+                  : Math.round(v).toLocaleString('en-US');
+              el.textContent = isAr ? toArabic(s) : s;
+            },
+          });
+        });
+
+        const ring = group.querySelector<SVGCircleElement>('[data-ring]');
+        if (ring) {
+          const C = Number(ring.getAttribute('stroke-dasharray')) || 0;
+          animate(
+            ring,
+            { strokeDashoffset: [C, C * (1 - 4.8 / 5)] },
+            { duration: dur, ease: [0.16, 1, 0.3, 1] }
+          );
+        }
+      },
+      { amount: 0.4 }
+    );
+  }
+</script>

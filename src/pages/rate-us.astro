@@ -1,0 +1,38 @@
+---
+// Permanent QR/NFC target. Lives on this site's own domain so a printed code
+// never has to be reprinted if the review destination changes.
+import { facts } from '../data/site';
+const target = facts.reviewUrl;
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>قيّمنا على جوجل — إجبدها منسف</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+    <style>
+      body {
+        margin: 0; min-height: 100svh; display: grid; place-items: center; text-align: center;
+        background: #14100d; color: #f5ede1; padding: 2rem;
+        font-family: system-ui, sans-serif; line-height: 1.8;
+      }
+      a {
+        display: inline-block; margin-top: 1rem; padding: 0.9rem 1.6rem;
+        background: #d4622a; color: #fff7ee; border-radius: 999px; text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <p>عم نحوّلك على صفحة التقييم…<br />Taking you to Google reviews…</p>
+      <a href={target} rel="noopener">اكتب تقييمك / Write a review</a>
+    </div>
+  </body>
+</html>

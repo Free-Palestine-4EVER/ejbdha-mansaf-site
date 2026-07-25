@@ -1,0 +1,277 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { facts, telHref, t, type Lang } from '../data/site';
+import { trayHero } from '../data/photos';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const base = import.meta.env.BASE_URL; // includes trailing slash
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+
+const og = await getImage({ src: trayHero, width: 1200, height: 630, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).toString();
+const canonical = new URL(`${base}${lang}/`, Astro.site).toString();
+const arUrl = new URL(`${base}ar/`, Astro.site).toString();
+const enUrl = new URL(`${base}en/`, Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: facts.name,
+  alternateName: 'إجبدها منسف',
+  url: canonical,
+  image: ogUrl,
+  telephone: facts.phoneIntl.replace(/[^\d+]/g, ''),
+  servesCuisine: 'Jordanian',
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Wasfi At-Tall St.',
+    addressLocality: 'Amman',
+    addressCountry: 'JO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: facts.lat, longitude: facts.lng },
+  hasMap: facts.mapsUrl,
+  sameAs: [facts.snapchat],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '09:00',
+      closes: '01:00',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: facts.rating,
+    reviewCount: facts.reviewCount,
+    bestRating: 5,
+    worstRating: 1,
+  },
+};
+---
+
+<!doctype html>
+<html lang={c.htmlLang} dir={c.dir} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.title}</title>
+    <meta name="description" content={c.desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={arUrl} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#14100D" />
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:site_name" content={c.name} />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={c.desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_JO' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={c.title} />
+    <meta name="twitter:description" content={c.desc} />
+    <meta name="twitter:image" content={ogUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+    <script is:inline define:vars={{ base, lang, other }}>
+      // Language memory: if a visitor chose the other language before, send them there.
+      try {
+        var saved = localStorage.getItem('ejbdha-lang');
+        if (saved && saved !== lang && (saved === 'ar' || saved === 'en')) {
+          location.replace(base + saved + '/' + location.hash);
+        } else if (!saved) {
+          localStorage.setItem('ejbdha-lang', lang);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
+    <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+    <Nav lang={lang} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+
+    <!-- sticky mobile/desktop mini action bar -->
+    <div class="minibar" data-minibar aria-hidden="false">
+      <a class="minibar__a" href={telHref}>
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span>{c.hero.call}</span>
+      </a>
+      <a class="minibar__a minibar__a--wa" href={`https://wa.me/${facts.whatsappNumber}?text=${encodeURIComponent('مرحباً، شفت صفحتكم إجبدها منسف وحابب أستفسر عن صواني المنسف.')}`} target="_blank" rel="noopener">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6 0l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.2 1.4z"/></svg>
+        <span>{c.hero.whatsapp}</span>
+      </a>
+      <a class="minibar__a minibar__a--ghost" href={facts.mapsUrl} target="_blank" rel="noopener">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span>{c.hero.directions}</span>
+      </a>
+    </div>
+
+    <style>
+      .progress {
+        position: fixed; inset-block-start: 0; inset-inline: 0; height: 3px;
+        z-index: 90; background: color-mix(in srgb, var(--text) 8%, transparent);
+        pointer-events: none;
+      }
+      .progress__bar {
+        display: block; height: 100%; width: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transform: scaleX(0); transform-origin: inline-start;
+      }
+      main { display: block; }
+
+      .minibar {
+        position: fixed; inset-inline: 0; bottom: 0; z-index: 80;
+        display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px;
+        padding: 0.5rem calc(var(--pad) * 0.35) calc(0.5rem + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid color-mix(in srgb, var(--accent-2) 22%, transparent);
+        opacity: 0; visibility: hidden;
+        transform: translateY(120%);
+        transition: transform 0.6s var(--ease), opacity 0.4s var(--ease), visibility 0s linear 0.6s;
+      }
+      .minibar.is-up {
+        opacity: 1; visibility: visible;
+        transform: none;
+        transition: transform 0.6s var(--ease), opacity 0.4s var(--ease), visibility 0s;
+      }
+      .minibar__a {
+        display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+        min-height: 46px; padding: 0.4rem 0.5rem; border-radius: 999px;
+        background: var(--accent); color: var(--btn-ink);
+        text-decoration: none; font-size: 0.86rem; font-weight: 500;
+        transition: transform 0.3s var(--ease), background 0.3s ease;
+      }
+      .minibar__a:active { transform: scale(0.95); }
+      .minibar__a--wa { background: var(--accent-2); color: var(--bg); }
+      .minibar__a--ghost {
+        background: transparent; color: var(--text);
+        border: 1px solid color-mix(in srgb, var(--text) 26%, transparent);
+      }
+      .minibar__a span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      @media (min-width: 900px) {
+        .minibar {
+          inset-inline-start: auto; inset-inline-end: clamp(1rem, 3vw, 2.5rem);
+          bottom: clamp(1rem, 3vh, 2rem);
+          grid-template-columns: auto auto auto; gap: 0.5rem;
+          border-radius: 999px; padding: 0.5rem;
+          border: 1px solid color-mix(in srgb, var(--accent-2) 22%, transparent);
+        }
+        .minibar__a { padding-inline: 1.1rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .minibar { transition-duration: 0.2s; }
+      }
+    </style>
+
+    <script>
+      import { animate, inView } from 'motion';
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---- generic reveal: any [data-rv] element or [data-rv-group] parent ---- */
+      const groups = document.querySelectorAll<HTMLElement>('[data-rv-group]');
+      groups.forEach((group) => {
+        const kids = Array.from(group.querySelectorAll<HTMLElement>('.rv'));
+        inView(
+          group,
+          () => {
+            kids.forEach((el, i) => {
+              // cap the visible stagger at 10 steps, batch the remainder
+              const step = reduce ? 0.02 : 0.07;
+              const delay = Math.min(i, 9) * step + (i > 9 ? 0.7 : 0);
+              window.setTimeout(() => el.classList.add('is-in'), delay * 1000);
+            });
+          },
+          { amount: 0.15 }
+        );
+      });
+
+      document.querySelectorAll<HTMLElement>('.rv[data-rv]').forEach((el) => {
+        inView(el, () => { el.classList.add('is-in'); }, { amount: 0.2 });
+      });
+
+      /* ---- single rAF loop drives the progress bar + minibar ---- */
+      const bar = document.querySelector<HTMLElement>('.progress__bar');
+      const minibar = document.querySelector<HTMLElement>('[data-minibar]');
+      // the contact section carries the same three actions in its tray cluster —
+      // the floating bar steps aside rather than sitting on top of them
+      const trayCluster = document.querySelector<HTMLElement>('[data-tray]');
+      let ticking = false;
+
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+          if (bar) bar.style.transform = `scaleX(${p})`;
+          if (minibar) {
+            const past = window.scrollY > window.innerHeight * 0.6;
+            let collides = false;
+            if (trayCluster) {
+              const r = trayCluster.getBoundingClientRect();
+              collides = r.top < window.innerHeight && r.bottom > 0;
+            }
+            minibar.classList.toggle('is-up', past && !collides);
+          }
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+
+      /* ---- desktop-only magnetic pull on primary CTAs ---- */
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (fine && !reduce) {
+        const magnets = Array.from(document.querySelectorAll<HTMLElement>('[data-magnetic]'));
+        const R = 90;
+        // Rects are cached and only re-measured on scroll/resize — one shared
+        // listener, zero layout reads per pointer frame.
+        let rects: DOMRect[] = [];
+        const pulled = new WeakSet<HTMLElement>();
+        const measure = () => { rects = magnets.map((el) => el.getBoundingClientRect()); };
+
+        const onMove = (e: PointerEvent) => {
+          magnets.forEach((el, i) => {
+            const r = rects[i];
+            if (!r || r.width === 0) return;
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            const dist = Math.hypot(dx, dy);
+            if (dist > R + Math.max(r.width, r.height) / 2) {
+              if (pulled.has(el)) {
+                pulled.delete(el);
+                animate(el, { x: 0, y: 0 }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+              }
+              return;
+            }
+            pulled.add(el);
+            const k = Math.min(1, R / Math.max(dist, 1)) * 0.22;
+            animate(el, { x: dx * k, y: dy * k }, { duration: 0.4, ease: 'easeOut' });
+          });
+        };
+
+        if (magnets.length) {
+          measure();
+          window.addEventListener('pointermove', onMove, { passive: true });
+          window.addEventListener('scroll', measure, { passive: true });
+          window.addEventListener('resize', measure, { passive: true });
+        }
+      }
+    </script>
+  </body>
+</html>

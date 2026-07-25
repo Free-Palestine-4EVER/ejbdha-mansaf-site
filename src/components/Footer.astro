@@ -1,0 +1,173 @@
+---
+import { facts, telHref, t, type Lang } from '../data/site';
+import ArchDivider from './ArchDivider.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const base = import.meta.env.BASE_URL;
+const year = 2026;
+---
+
+<ArchDivider fill="#14100D" />
+
+<footer class="ft">
+  <div class="wrap ft__grid">
+    <div class="ft__brand">
+      <span class="ft__mark">EJBDHA</span>
+      <span class="ft__markar">إجبدها منسف</span>
+      <p class="ft__sign">{c.signName}</p>
+      <p class="ft__addr">{c.address}<br /><span class="ft__code">{facts.plusCode}</span></p>
+      <a class="ft__snap" href={facts.snapchat} target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.9 0 4.7 2 4.8 4.8v2.1c.4.2.9.1 1.4-.1.7-.3 1.4.4 1.1 1-.2.5-.9.8-1.6 1-.4.1-.6.3-.5.7.5 1.7 1.9 3.2 3.4 3.6.5.1.6.6.2.9-.6.4-1.5.6-2.2.7-.2 0-.3.2-.4.5-.1.4-.2.8-.7.8-.6 0-1.2-.2-2 0-.9.2-1.7 1.4-3.5 1.4s-2.6-1.2-3.5-1.4c-.8-.2-1.4 0-2 0-.5 0-.6-.4-.7-.8-.1-.3-.2-.5-.4-.5-.7-.1-1.6-.3-2.2-.7-.4-.3-.3-.8.2-.9 1.5-.4 2.9-1.9 3.4-3.6.1-.4-.1-.6-.5-.7-.7-.2-1.4-.5-1.6-1-.3-.6.4-1.3 1.1-1 .5.2 1 .3 1.4.1V6.8C7.3 4 9.1 2 12 2z"/></svg>
+        <span>{c.footer.snapchat}</span>
+      </a>
+    </div>
+
+    <div class="ft__hours">
+      <h2 class="ft__h">{c.footer.hours}</h2>
+      <p class="ft__status" data-openstatus hidden>
+        <i class="ft__dot"></i><span data-openstatus-text></span>
+      </p>
+      <table class="ft__table">
+        <tbody>
+          {c.days.map((d, i) => (
+            <tr data-day={i}>
+              <th scope="row">{d}</th>
+              <td dir={lang === 'ar' ? 'rtl' : 'ltr'}>{c.hoursText}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ft__contact">
+      <h2 class="ft__h">{c.footer.contact}</h2>
+      <ul class="ft__list">
+        <li><a class="link" href={telHref} dir="ltr">{facts.phoneLocal}</a></li>
+        <li><a class="link" href={telHref} dir="ltr">{facts.phoneIntl}</a></li>
+        <li><a class="link" href={facts.mapsUrl} target="_blank" rel="noopener">{c.find.maps}</a></li>
+        <li><a class="link" href={facts.reviewUrl} target="_blank" rel="noopener">{c.says.write}</a></li>
+        <li><a class="link" href={`${base}${lang === 'ar' ? 'en' : 'ar'}/`} data-langswitch={lang === 'ar' ? 'en' : 'ar'}>{c.switchLabel}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap ft__bottom">
+    <p>© {year} {c.name} · {lang === 'ar' ? 'Ejbdha Mansaf' : 'إجبدها منسف'} — {c.footer.rights}</p>
+    <a class="ft__top" href="#top" aria-label="↑">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    background: var(--bg); color: var(--text);
+    padding-block: clamp(3rem, 8vh, 5rem) clamp(6rem, 12vh, 7rem);
+    border-top: 1px solid color-mix(in srgb, var(--accent-2) 14%, transparent);
+  }
+  .ft__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+  @media (min-width: 780px) { .ft__grid { grid-template-columns: 1.2fr 1fr 0.9fr; } }
+
+  .ft__mark {
+    display: block;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 96, 'wght' 800, 'SOFT' 20, 'WONK' 1;
+    font-size: clamp(2rem, 4vw, 3rem); color: var(--accent); line-height: 1;
+  }
+  .ft__markar { display: block; font-size: 1.1rem; font-weight: 500; margin-block-start: 0.3rem; }
+  .ft__sign { margin: 0.9rem 0 0; font-size: 0.92rem; color: var(--accent-2); }
+  .ft__addr { margin: 0.5rem 0 1.2rem; color: var(--text-dim); font-size: 0.95rem; }
+  .ft__code { font-size: 0.8rem; letter-spacing: 0.08em; }
+  .ft__snap {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px;
+    text-decoration: none; font-size: 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 34%, transparent);
+    color: var(--accent-2);
+    transition: background 0.4s ease, color 0.4s ease, transform 0.4s var(--ease);
+  }
+  .ft__snap:hover { background: var(--accent-2); color: var(--bg); transform: translateY(-3px); }
+
+  .ft__h {
+    margin: 0 0 0.9rem; font-size: var(--fs-meta);
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    color: var(--text-dim);
+  }
+  [dir='rtl'] .ft__h { text-transform: none; letter-spacing: 0.04em; font-size: 0.85rem; }
+
+  .ft__status {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin: 0 0 0.9rem; font-size: 0.88rem; font-weight: 500;
+  }
+  .ft__status[hidden] { display: none; }
+  .ft__dot {
+    width: 8px; height: 8px; border-radius: 999px; background: #6fbf73;
+    box-shadow: 0 0 0 0 rgba(111, 191, 115, 0.6);
+    animation: ping 2.4s ease-out infinite;
+  }
+  .ft__status.is-closed .ft__dot { background: var(--accent); box-shadow: none; animation: none; }
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 rgba(111,191,115,0.55); }
+    70% { box-shadow: 0 0 0 9px rgba(111,191,115,0); }
+    100% { box-shadow: 0 0 0 0 rgba(111,191,115,0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ft__dot { animation: none; } }
+
+  .ft__table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ft__table th, .ft__table td { padding: 0.42rem 0; text-align: start; font-weight: 300; }
+  .ft__table th { color: var(--text-dim); }
+  .ft__table td { text-align: end; font-variant-numeric: tabular-nums; }
+  .ft__table tr { border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
+  .ft__table tr.is-today th, .ft__table tr.is-today td { color: var(--accent-2); font-weight: 500; }
+
+  .ft__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; font-size: 0.95rem; }
+
+  .ft__bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    margin-block-start: clamp(2.5rem, 6vh, 4rem);
+    padding-block-start: 1.4rem;
+    border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+    font-size: 0.82rem; color: var(--text-dim);
+  }
+  .ft__bottom p { margin: 0; }
+  .ft__top {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+    color: var(--text); transition: transform 0.4s var(--ease), background 0.4s ease, color 0.4s ease;
+  }
+  .ft__top:hover { transform: translateY(-4px); background: var(--accent); color: var(--btn-ink); }
+</style>
+
+<script>
+  // Open/closed computed live against Asia/Amman. Hours are identical all seven
+  // days in facts.json: 9 AM to 1 AM.
+  const wrap = document.querySelector<HTMLElement>('[data-openstatus]');
+  const label = document.querySelector<HTMLElement>('[data-openstatus-text]');
+  if (wrap && label) {
+    const isAr = document.documentElement.lang === 'ar';
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Amman',
+      hour: 'numeric',
+      hour12: false,
+      weekday: 'short',
+    }).formatToParts(new Date());
+
+    const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+    const wd = parts.find((p) => p.type === 'weekday')?.value ?? '';
+    const order = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayIdx = order.indexOf(wd);
+
+    const open = hour >= 9 || hour < 1;
+    label.textContent = open
+      ? isAr ? 'مفتوح هلق' : 'Open now'
+      : isAr ? 'مسكّر هلق' : 'Closed now';
+    wrap.classList.toggle('is-closed', !open);
+    wrap.hidden = false;
+
+    if (dayIdx >= 0) {
+      document.querySelector(`[data-day="${dayIdx}"]`)?.classList.add('is-today');
+    }
+  }
+</script>

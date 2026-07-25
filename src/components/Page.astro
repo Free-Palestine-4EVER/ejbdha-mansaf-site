@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Pour from './Pour.astro';
+import Marquee from './Marquee.astro';
+import About from './About.astro';
+import ArchDivider from './ArchDivider.astro';
+import Tray from './Tray.astro';
+import Why from './Why.astro';
+import Says from './Says.astro';
+import Gallery from './Gallery.astro';
+import Find from './Find.astro';
+import type { Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<Base lang={lang}>
+  <Hero lang={lang} />
+  <Pour lang={lang} />
+  <Marquee lang={lang} />
+  <About lang={lang} />
+
+  <ArchDivider fill="#F3E7D3" bg="#14100D" />
+  <Tray lang={lang} />
+  <Why lang={lang} />
+  <ArchDivider fill="#14100D" bg="#E8D8BF" />
+
+  <Says lang={lang} />
+  <Gallery lang={lang} />
+  <Find lang={lang} />
+</Base>

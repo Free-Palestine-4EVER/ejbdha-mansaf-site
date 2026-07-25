@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+import {
+  trayHero, archedFacade, storefrontNeon, trayWithJameed, interiorHeritage,
+  shrakCloseup, diningRoom, mansafPlate, storefrontNight, menuCard, alt,
+} from '../data/photos';
+import { facts, t, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+
+// 10 unique frames (photo-5 and photo-8 are byte-duplicates and are not repeated here)
+// plus two type tiles, laid out as a 12-cell / 4-column mosaic with mixed spans.
+const cells = [
+  { key: 'trayHero', src: trayHero, span: 'a' },
+  { key: 'archedFacade', src: archedFacade, span: 'b' },
+  { key: 'storefrontNeon', src: storefrontNeon, span: 'c' },
+  { key: 'trayWithJameed', src: trayWithJameed, span: 'a' },
+  { key: 'interiorHeritage', src: interiorHeritage, span: 'c' },
+  { key: 'shrakCloseup', src: shrakCloseup, span: 'c' },
+  { key: 'diningRoom', src: diningRoom, span: 'd' },
+  { key: 'mansafPlate', src: mansafPlate, span: 'c' },
+  { key: 'storefrontNight', src: storefrontNight, span: 'c' },
+  { key: 'menuCard', src: menuCard, span: 'c' },
+] as const;
+---
+
+<section class="gl section" id="gallery">
+  <div class="wrap">
+    <header class="gl__head" data-rv-group>
+      <p class="eyebrow rv">{c.gallery.eyebrow}</p>
+      <h2 class="h2 rv">{c.gallery.title}</h2>
+    </header>
+
+    <div class="gl__grid" data-gl-grid>
+      {cells.slice(0, 3).map((cell, i) => (
+        <button class:list={['gl__cell', `gl__cell--${cell.span}`]} type="button" data-gl-tile data-index={i}>
+          <Image src={cell.src} alt={alt[cell.key][lang]} widths={[400, 800, 1400]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" format="webp" />
+          <span class="gl__wipe" aria-hidden="true"></span>
+        </button>
+      ))}
+
+      <div class="gl__cell gl__cell--c gl__type" data-gl-tile-static>
+        <span class="gl__type-ar">{c.gallery.tile1}</span>
+        <span class="gl__type-en">{c.gallery.tile1sub}</span>
+      </div>
+
+      {cells.slice(3, 7).map((cell, i) => (
+        <button class:list={['gl__cell', `gl__cell--${cell.span}`]} type="button" data-gl-tile data-index={i + 3}>
+          <Image src={cell.src} alt={alt[cell.key][lang]} widths={[400, 800, 1400]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" format="webp" />
+          <span class="gl__wipe" aria-hidden="true"></span>
+        </button>
+      ))}
+
+      <div class="gl__cell gl__cell--c gl__meta" data-gl-tile-static>
+        <span class="gl__meta-h">{c.gallery.hoursTile}</span>
+        <span class="gl__meta-code">{facts.plusCode}</span>
+      </div>
+
+      {cells.slice(7).map((cell, i) => (
+        <button class:list={['gl__cell', `gl__cell--${cell.span}`]} type="button" data-gl-tile data-index={i + 7}>
+          <Image src={cell.src} alt={alt[cell.key][lang]} widths={[400, 800, 1400]} sizes="(min-width: 900px) 46vw, 90vw" loading="lazy" format="webp" />
+          <span class="gl__wipe" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <dialog class="lb" data-lb aria-label={c.gallery.title}>
+    <button class="lb__x" type="button" data-lb-close aria-label={c.gallery.close}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="lb__stage" data-lb-stage></div>
+  </dialog>
+</section>
+
+<style>
+  .gl { background: var(--bg); overflow: clip; }
+  .gl__head { margin-block-end: clamp(2rem, 5vh, 3.2rem); }
+
+  /* Fixed row height drives the mosaic — spans decide each cell's footprint, so
+     no image's intrinsic size can inflate a row. */
+  .gl__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: clamp(88px, 21vw, 150px);
+    grid-auto-flow: dense;
+    gap: clamp(0.5rem, 1vw, 0.9rem);
+  }
+  @media (min-width: 800px) {
+    .gl__grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(130px, 11vw, 185px); }
+  }
+
+  .gl__cell {
+    position: relative; overflow: hidden; padding: 0; margin: 0;
+    border: 0; background: var(--bg-2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.55s var(--ease), opacity 0.5s var(--ease), border-radius 0.5s var(--ease);
+    opacity: 0;
+  }
+  html.no-js .gl__cell { opacity: 1; }
+  .gl__cell--a { grid-column: span 2; grid-row: span 2; border-radius: 10px; }
+  .gl__cell--b { grid-row: span 2; }
+  .gl__cell--d { grid-column: span 2; }
+
+  .gl__cell :global(img) {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.15) contrast(1.1) sepia(0.35);
+    transform: scale(1.02);
+    transition: filter 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .gl__cell.is-lit :global(img) { filter: none; }
+  .gl__cell:hover :global(img) { transform: scale(1.07); }
+
+  /* duotone tint sits above the image until the wipe clears it */
+  .gl__cell::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(150deg, var(--accent), var(--bg));
+    mix-blend-mode: color;
+    opacity: 0.85;
+    transition: opacity 0.7s var(--ease);
+  }
+  .gl__cell.is-lit::after { opacity: 0; }
+
+  /* the diagonal wipe itself */
+  .gl__wipe {
+    position: absolute; inset: -20%;
+    background: linear-gradient(115deg, transparent 44%, color-mix(in srgb, var(--accent-2) 55%, transparent) 50%, transparent 56%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  .gl__cell.is-lit .gl__wipe { animation: wipe 0.7s var(--ease-io) forwards; }
+  @keyframes wipe { to { transform: translateX(120%); } }
+
+  .gl__grid:hover .gl__cell:not(:hover) { opacity: 0.72; }
+  .gl__cell:hover { transform: scale(1.03); z-index: 2; }
+
+  .gl__type, .gl__meta {
+    display: grid; align-content: center; justify-items: center; gap: 0.35rem;
+    text-align: center; padding: 1rem; cursor: default;
+    opacity: 0;
+  }
+  html.no-js .gl__type, html.no-js .gl__meta { opacity: 1; }
+  .gl__type { background: var(--accent); color: var(--btn-ink); }
+  .gl__type::after, .gl__meta::after { display: none; }
+  .gl__type-ar { font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 600; line-height: 1.2; }
+  .gl__type-en {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 40, 'wght' 500, 'SOFT' 30;
+    font-size: 0.78rem; letter-spacing: 0.34em;
+  }
+  .gl__meta {
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 32%, transparent);
+    color: var(--text-dim);
+  }
+  .gl__meta-h { color: var(--accent-2); font-size: 0.92rem; font-weight: 500; }
+  .gl__meta-code { font-size: 0.74rem; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+
+  /* lightbox */
+  .lb {
+    width: min(94vw, 1200px); max-width: none;
+    max-height: 92svh; padding: 0; border: 0; background: transparent;
+    overflow: visible;
+  }
+  .lb::backdrop { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); }
+  .lb__stage { display: grid; place-items: center; }
+  .lb__stage :global(img) {
+    width: auto; max-width: 94vw; max-height: 86svh; height: auto;
+    border-radius: 8px; box-shadow: 0 40px 90px -30px #000;
+    filter: none !important; transform: none !important;
+  }
+  .lb__x {
+    position: absolute; top: -46px; inset-inline-end: 0;
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--text) 28%, transparent);
+    transition: background 0.35s ease, color 0.35s ease, transform 0.35s var(--ease);
+  }
+  .lb__x:hover { background: var(--accent); color: var(--btn-ink); transform: rotate(90deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gl__cell, .gl__cell :global(img), .gl__cell::after { transition-duration: 0.25s; }
+    .gl__cell.is-lit .gl__wipe { animation: none; }
+  }
+</style>
+
+<script>
+  import { animate, inView, stagger } from 'motion';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const grid = document.querySelector<HTMLElement>('[data-gl-grid]');
+
+  if (grid) {
+    const cells = Array.from(grid.querySelectorAll<HTMLElement>('.gl__cell'));
+
+    // The whole mosaic animates together, exactly once — observe the grid, not each cell.
+    inView(
+      grid,
+      () => {
+        animate(
+          cells,
+          { opacity: [0, 1], y: [reduce ? 8 : 26, 0], scale: [reduce ? 1 : 0.96, 1] },
+          { duration: reduce ? 0.3 : 0.7, delay: stagger(reduce ? 0.015 : 0.055), ease: [0.22, 1, 0.36, 1] }
+        );
+        cells.forEach((cell, i) => {
+          const wait = (reduce ? 0.015 : 0.055) * Math.min(i, 11) + (reduce ? 0.1 : 0.32);
+          window.setTimeout(() => cell.classList.add('is-lit'), wait * 1000);
+        });
+      },
+      // the mosaic is tall — a fractional threshold would need hundreds of px
+      // of it on screen before firing, so trigger on first contact instead
+      { amount: 0.02 }
+    );
+
+    /* lightbox */
+    const dialog = document.querySelector<HTMLDialogElement>('[data-lb]');
+    const stage = document.querySelector<HTMLElement>('[data-lb-stage]');
+    const closeBtn = document.querySelector<HTMLElement>('[data-lb-close]');
+    const tiles = Array.from(grid.querySelectorAll<HTMLButtonElement>('[data-gl-tile]'));
+
+    if (dialog && stage && tiles.length) {
+      let index = 0;
+
+      const show = (i: number) => {
+        index = (i + tiles.length) % tiles.length;
+        const src = tiles[index].querySelector('img');
+        if (!src) return;
+        const clone = src.cloneNode(true) as HTMLImageElement;
+        clone.setAttribute('sizes', '92vw');
+        clone.removeAttribute('loading');
+        clone.className = '';
+        stage.replaceChildren(clone);
+        if (!reduce) animate(clone, { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.4, ease: 'easeOut' });
+      };
+
+      tiles.forEach((tile, i) => {
+        tile.addEventListener('click', () => {
+          show(i);
+          if (!dialog.open) dialog.showModal();
+        });
+      });
+
+      closeBtn?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+      });
+    }
+  }
+</script>

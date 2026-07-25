@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import { trayWithJameed, alt } from '../data/photos';
+import { facts, t, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const R = 132;
+const C = +(2 * Math.PI * R).toFixed(2);
+---
+
+<section class="pour" id="pour" data-pour aria-label={c.pour.title}>
+  <div class="pour__stage">
+    <figure class="pour__media" data-pour-media>
+      <Image
+        src={trayWithJameed}
+        alt={alt.trayWithJameed[lang]}
+        widths={[600, 1000, 1600]}
+        sizes="100vw"
+        loading="lazy"
+        format="webp"
+      />
+    </figure>
+    <div class="pour__veil" aria-hidden="true"></div>
+
+    <div class="pour__inner">
+      <div class="pour__copy">
+        <p class="eyebrow">{c.pour.eyebrow}</p>
+        <h2 class="h2">{c.pour.title}</h2>
+        <p class="lead pour__body">{c.pour.body}</p>
+        <a class="link" href={facts.mapsUrl} target="_blank" rel="noopener">{c.pour.cta}</a>
+      </div>
+
+      <div class="pour__dial">
+        <span class="pour__stream" data-stream aria-hidden="true"></span>
+        <svg class="pour__ring" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="pourGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F3E7D3" />
+              <stop offset="100%" stop-color="#E2B44F" />
+            </linearGradient>
+          </defs>
+          <circle cx="150" cy="150" r={R} fill="none" stroke="rgba(245,237,225,0.14)" stroke-width="10" />
+          <circle
+            class="pour__arc"
+            data-arc
+            cx="150" cy="150" r={R}
+            fill="none"
+            stroke="url(#pourGrad)"
+            stroke-width="10"
+            stroke-linecap="round"
+            stroke-dasharray={C}
+            stroke-dashoffset={C}
+            transform="rotate(-90 150 150)"
+          />
+        </svg>
+        <div class="pour__readout">
+          <span class="pour__rating num" data-rating>{lang === 'ar' ? '٠٫٠' : '0.0'}</span>
+          <span class="pour__of">{c.pour.of}</span>
+          <span class="pour__count"><b data-count>0</b> {c.pour.reviews}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pour {
+    position: relative;
+    height: 320vh;
+    background: var(--bg);
+  }
+  @media (prefers-reduced-motion: reduce) { .pour { height: 165vh; } }
+
+  .pour__stage {
+    position: sticky; top: 0;
+    height: 100svh; overflow: clip;
+    display: grid; place-items: center;
+  }
+  .pour__media { position: absolute; inset: 0; margin: 0; z-index: 0; }
+  .pour__media :global(img) {
+    width: 100%; height: 100%; object-fit: cover;
+    transform-origin: 22% 72%; /* the jameed jug sits lower-left in this frame */
+    will-change: transform;
+  }
+  .pour__veil {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      radial-gradient(70% 60% at 50% 50%, color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 94%, transparent) 78%),
+      linear-gradient(180deg, var(--bg), transparent 22%, transparent 74%, var(--bg));
+  }
+
+  .pour__inner {
+    position: relative; z-index: 2;
+    width: min(100% - (var(--pad) * 2), 1400px);
+    display: grid; gap: clamp(1.5rem, 4vh, 3rem);
+    align-items: center; justify-items: center;
+    text-align: center;
+  }
+  @media (min-width: 950px) {
+    .pour__inner { grid-template-columns: 1fr auto; text-align: start; justify-items: start; gap: clamp(2rem, 6vw, 6rem); }
+  }
+  .pour__copy { max-width: 34ch; }
+  .pour__copy .eyebrow { justify-content: center; }
+  @media (min-width: 950px) { .pour__copy .eyebrow { justify-content: flex-start; } }
+  .pour__body { margin: 0.9rem 0 1.4rem; }
+
+  .pour__dial {
+    position: relative;
+    width: clamp(230px, 46vw, 340px); aspect-ratio: 1;
+    display: grid; place-items: center;
+  }
+  .pour__ring { width: 100%; height: 100%; }
+  .pour__arc { will-change: stroke-dashoffset; }
+  .pour__stream {
+    position: absolute; top: -46%; inset-inline-start: 50%;
+    width: 9px; height: 58%;
+    margin-inline-start: -4.5px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, transparent, #F3E7D3 12%, #E2B44F);
+    transform: scaleY(0); transform-origin: top;
+    filter: blur(0.3px);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--accent-2) 45%, transparent);
+  }
+  .pour__readout {
+    position: absolute; display: grid; justify-items: center; gap: 0.1rem;
+  }
+  .pour__rating {
+    font-size: clamp(3.4rem, 8vw, 5.6rem); color: var(--text);
+    text-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  }
+  .pour__of { font-size: var(--fs-meta); letter-spacing: 0.22em; color: var(--accent-2); text-transform: uppercase; }
+  [dir='rtl'] .pour__of { text-transform: none; letter-spacing: 0.08em; }
+  .pour__count { margin-block-start: 0.5rem; font-size: 0.85rem; color: var(--text-dim); }
+  .pour__count b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  import { scroll } from 'motion';
+
+  const section = document.querySelector<HTMLElement>('[data-pour]');
+  const media = document.querySelector<HTMLElement>('[data-pour-media] img');
+  const stream = document.querySelector<HTMLElement>('[data-stream]');
+  const arc = document.querySelector<SVGCircleElement>('[data-arc]');
+  const ratingEl = document.querySelector<HTMLElement>('[data-rating]');
+  const countEl = document.querySelector<HTMLElement>('[data-count]');
+
+  if (section && media && stream && arc && ratingEl && countEl) {
+    const isAr = document.documentElement.lang === 'ar';
+    const C = Number(arc.getAttribute('stroke-dasharray')) || 0;
+    const RATING = 4.8;
+    const COUNT = 1758;
+    const FILL = RATING / 5; // settles at 96% of the circumference, never a full circle
+
+    const toArabic = (s: string) =>
+      s.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]).replace(/\./g, '٫');
+
+    const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+    const ease = (n: number) => 1 - Math.pow(1 - n, 3);
+
+    const render = (p: number) => {
+      // 0 → 0.22 : camera pushes in toward the jug
+      const zoom = clamp01(p / 0.55);
+      media.style.transform = `scale(${1.04 + zoom * 0.22}) translate3d(${(1 - zoom) * -2}%, 0, 0)`;
+
+      // 0.12 → 0.62 : the stream descends
+      const pour = clamp01((p - 0.12) / 0.5);
+      stream.style.transform = `scaleY(${ease(pour)})`;
+      stream.style.opacity = String(p > 0.72 ? Math.max(0, 1 - (p - 0.72) / 0.16) : 1);
+
+      // 0.18 → 0.78 : the ring fills and the numbers resolve from the same value
+      const fill = ease(clamp01((p - 0.18) / 0.6));
+      arc.style.strokeDashoffset = String(C * (1 - FILL * fill));
+      const r = (RATING * fill).toFixed(1);
+      ratingEl.textContent = isAr ? toArabic(r) : r;
+      const n = Math.round(COUNT * fill);
+      countEl.textContent = isAr ? toArabic(String(n)) : n.toLocaleString('en-US');
+      countEl.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    };
+
+    render(0);
+    scroll(render, { target: section, offset: ['start start', 'end end'] });
+  }
+</script>

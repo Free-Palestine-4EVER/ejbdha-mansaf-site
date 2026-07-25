@@ -1,0 +1,83 @@
+---
+import { t, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const items = [...c.marquee, ...c.marquee];
+---
+
+<div class="mq" data-mq aria-hidden="true">
+  <div class="mq__shift" data-mq-shift>
+    <div class="mq__track">
+      {items.map((s) => (
+        <span class="mq__item">
+          {s}
+          <i class="mq__dot"></i>
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+<p class="sr">{c.marquee.join(' · ')}</p>
+
+<style>
+  .mq {
+    position: relative; overflow: hidden;
+    background: var(--accent);
+    color: var(--btn-ink);
+    padding-block: clamp(0.75rem, 1.6vw, 1.15rem);
+    border-block: 1px solid color-mix(in srgb, var(--bg) 30%, transparent);
+  }
+  .mq__shift { will-change: transform; }
+  .mq__track {
+    display: flex; align-items: center; gap: 0;
+    width: max-content;
+    animation: mqrun 34s linear infinite;
+  }
+  [dir='rtl'] .mq__track { animation-name: mqrun-rtl; }
+  @keyframes mqrun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes mqrun-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  .mq__item {
+    display: inline-flex; align-items: center; gap: clamp(1rem, 3vw, 2.4rem);
+    padding-inline-end: clamp(1rem, 3vw, 2.4rem);
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 40, 'wght' 500, 'SOFT' 30, 'WONK' 1;
+    font-size: clamp(0.95rem, 1.5vw, 1.35rem);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  [dir='rtl'] .mq__item {
+    font-family: var(--font-ar);
+    font-variation-settings: 'wght' 400;
+    letter-spacing: 0;
+  }
+  .mq__dot {
+    width: 7px; height: 7px; border-radius: 999px; flex: none;
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq__track { animation-duration: 90s; }
+  }
+</style>
+
+<script>
+  const shift = document.querySelector<HTMLElement>('[data-mq-shift]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (shift && !reduce) {
+    let last = window.scrollY;
+    let offset = 0;
+    let ticking = false;
+    const tick = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const dy = window.scrollY - last;
+        last = window.scrollY;
+        offset = Math.max(-90, Math.min(90, offset * 0.86 + dy * 0.55));
+        shift.style.transform = `translate3d(${offset}px, 0, 0)`;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', tick, { passive: true });
+  }
+</script>

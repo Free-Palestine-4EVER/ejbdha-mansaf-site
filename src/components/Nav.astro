@@ -1,0 +1,161 @@
+---
+import { t, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const base = import.meta.env.BASE_URL;
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const otherHref = `${base}${other}/`;
+
+const links = [
+  { id: 'pour', label: c.nav.pour },
+  { id: 'about', label: c.nav.about },
+  { id: 'tray', label: c.nav.tray },
+  { id: 'why', label: c.nav.why },
+  { id: 'says', label: c.nav.says },
+  { id: 'gallery', label: c.nav.gallery },
+  { id: 'find', label: c.nav.find },
+];
+---
+
+<header class="hd" data-hd>
+  <a class="hd__mark" href={`${base}${lang}/`} aria-label={c.name}>
+    <span class="hd__mark-en">EJBDHA</span>
+    <span class="hd__mark-ar">إجبدها</span>
+  </a>
+
+  <nav class="hd__nav" aria-label={lang === 'ar' ? 'التنقل' : 'Primary'}>
+    {links.map((l) => (
+      <a class="hd__link" href={`#${l.id}`} data-navlink={l.id}>{l.label}</a>
+    ))}
+  </nav>
+
+  <a class="hd__lang" href={otherHref} data-langswitch={other} hreflang={other} lang={other} aria-label={c.switchLabel}>
+    <span>{c.switchTo}</span>
+  </a>
+</header>
+
+<!-- side rail progress nav (desktop) -->
+<aside class="rail" aria-hidden="true">
+  {links.map((l) => (
+    <a class="rail__dot" href={`#${l.id}`} data-raildot={l.id}>
+      <i></i><b>{l.label}</b>
+    </a>
+  ))}
+</aside>
+
+<style>
+  .hd {
+    position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 70;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.85rem var(--pad);
+    transition: background 0.5s var(--ease), backdrop-filter 0.5s var(--ease), padding 0.5s var(--ease);
+  }
+  .hd.is-stuck {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+    padding-block: 0.55rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-2) 16%, transparent);
+  }
+  .hd__mark {
+    display: flex; align-items: baseline; gap: 0.5rem; text-decoration: none;
+    color: var(--text);
+  }
+  .hd__mark-en {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 60, 'wght' 800, 'SOFT' 20, 'WONK' 1;
+    font-size: 1.15rem; letter-spacing: 0.02em; color: var(--accent);
+  }
+  .hd__mark-ar { font-size: 0.95rem; font-weight: 500; color: var(--text-dim); }
+
+  .hd__nav { display: none; gap: clamp(0.7rem, 1.4vw, 1.6rem); }
+  @media (min-width: 1000px) { .hd__nav { display: flex; } }
+  .hd__link {
+    position: relative; text-decoration: none; font-size: 0.84rem;
+    color: color-mix(in srgb, var(--text) 72%, transparent);
+    padding: 0.35rem 0.1rem; transition: color 0.3s ease;
+  }
+  .hd__link::after {
+    content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 1.5px;
+    background: var(--accent); transform: scaleX(0); transform-origin: inline-start;
+    transition: transform 0.45s var(--ease);
+  }
+  .hd__link:hover, .hd__link.is-active { color: var(--text); }
+  .hd__link:hover::after, .hd__link.is-active::after { transform: scaleX(1); }
+
+  .hd__lang {
+    display: grid; place-items: center; min-width: 46px; min-height: 46px;
+    border-radius: 999px; text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
+    color: var(--accent-2); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em;
+    transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .hd__lang:hover { background: var(--accent-2); color: var(--bg); transform: rotate(-4deg); }
+
+  .rail {
+    display: none;
+    position: fixed; inset-inline-end: clamp(0.6rem, 1.6vw, 1.4rem); top: 50%;
+    transform: translateY(-50%); z-index: 60;
+    flex-direction: column; gap: 0.85rem; align-items: flex-end;
+  }
+  @media (min-width: 1180px) { .rail { display: flex; } }
+  .rail__dot {
+    display: flex; align-items: center; gap: 0.55rem; text-decoration: none;
+    color: var(--text-dim); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  [dir='rtl'] .rail__dot { text-transform: none; letter-spacing: 0.04em; }
+  .rail__dot i {
+    order: 2; width: 7px; height: 7px; border-radius: 999px; flex: none;
+    background: color-mix(in srgb, var(--text) 26%, transparent);
+    transition: transform 0.45s var(--ease), background 0.45s var(--ease);
+  }
+  .rail__dot b {
+    order: 1; font-weight: 400; opacity: 0; transform: translateX(6px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    white-space: nowrap;
+  }
+  [dir='rtl'] .rail__dot b { transform: translateX(-6px); }
+  .rail__dot:hover b, .rail__dot.is-active b { opacity: 1; transform: none; }
+  .rail__dot:hover i { background: var(--accent-2); transform: scale(1.4); }
+  .rail__dot.is-active i { background: var(--accent); transform: scale(1.9); }
+  @media (prefers-reduced-motion: reduce) {
+    .hd, .hd__link::after, .rail__dot i, .rail__dot b, .hd__lang { transition-duration: 0.2s; }
+  }
+</style>
+
+<script>
+  const hd = document.querySelector<HTMLElement>('[data-hd]');
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-raildot]'));
+  const navlinks = Array.from(document.querySelectorAll<HTMLElement>('[data-navlink]'));
+  const sections = dots
+    .map((d) => document.getElementById(d.dataset.raildot || ''))
+    .filter((el): el is HTMLElement => !!el);
+
+  // remember the visitor's language choice
+  document.querySelectorAll<HTMLAnchorElement>('[data-langswitch]').forEach((a) => {
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('ejbdha-lang', a.dataset.langswitch || 'ar'); } catch (e) {}
+    });
+  });
+
+  let ticking = false;
+  const update = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      if (hd) hd.classList.toggle('is-stuck', window.scrollY > 40);
+      const mid = window.innerHeight * 0.42;
+      let activeId = '';
+      for (const s of sections) {
+        const r = s.getBoundingClientRect();
+        if (r.top <= mid && r.bottom > mid) { activeId = s.id; break; }
+      }
+      dots.forEach((d) => d.classList.toggle('is-active', d.dataset.raildot === activeId));
+      navlinks.forEach((n) => n.classList.toggle('is-active', n.dataset.navlink === activeId));
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+</script>

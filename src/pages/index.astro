@@ -1,0 +1,39 @@
+---
+// Root entry: Arabic is the default language. A remembered choice wins.
+const base = import.meta.env.BASE_URL;
+const arUrl = `${base}ar/`;
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>إجبدها منسف — Ejbdha Mansaf</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(arUrl, Astro.site).toString()} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta http-equiv="refresh" content={`0; url=${arUrl}`} />
+    <script is:inline define:vars={{ base }}>
+      (function () {
+        var lang = 'ar';
+        try {
+          var saved = localStorage.getItem('ejbdha-lang');
+          if (saved === 'en' || saved === 'ar') lang = saved;
+        } catch (e) {}
+        location.replace(base + lang + '/');
+      })();
+    </script>
+    <style>
+      body {
+        margin: 0; min-height: 100svh; display: grid; place-items: center;
+        background: #14100d; color: #f5ede1;
+        font-family: system-ui, sans-serif;
+      }
+      a { color: #e2b44f; }
+    </style>
+  </head>
+  <body>
+    <p><a href={arUrl}>إجبدها منسف — تابع للموقع / Continue to the site</a></p>
+  </body>
+</html>

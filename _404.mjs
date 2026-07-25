@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+const bad = new Set();
+p.on('response', r => { if (r.status() >= 400) bad.add(r.status() + ' ' + r.url()); });
+await p.goto('http://localhost:4331/ejbdha-mansaf-site/ar/', { waitUntil: 'load' });
+await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+await p.waitForTimeout(2500);
+console.log([...bad].join('\n') || 'none');
+await b.close();

@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch();
+const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:4331/ejbdha-mansaf-site/en/',{waitUntil:'load'});
+await p.waitForTimeout(1500);
+const box=await p.locator('.hero__cta .btn').first().boundingBox();
+await p.mouse.move(box.x+box.width/2+30, box.y+box.height/2+10);
+await p.waitForTimeout(500);
+const t1=await p.evaluate(()=>document.querySelector('.hero__cta .btn').style.transform||getComputedStyle(document.querySelector('.hero__cta .btn')).transform);
+await p.mouse.move(20,20); await p.waitForTimeout(800);
+const t2=await p.evaluate(()=>document.querySelector('.hero__cta .btn').style.transform||getComputedStyle(document.querySelector('.hero__cta .btn')).transform);
+console.log('magnetic pulled:',t1,'\nreset:',t2);
+console.log(errs.length?errs.join('\n'):'console clean');
+await b.close();

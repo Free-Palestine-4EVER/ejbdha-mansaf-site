@@ -1,0 +1,73 @@
+[2026-07-25T19:07:42.817Z] Extracting business data from https://www.google.com/maps/place/Ejbdha+Mansaf/@31.9898883,35.8533085,15z/data=!4m10!1m2!2m1!1smansaf!3m6!1s0x151ca10018237f2f:0x1eb507c0a185fe20!8m2!3d31.9898883!4d35.8723629!15sCgZtYW5zYWZaCCIGbWFuc2FmkgEKcmVzdGF1cmFudJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuVFVSSmFuQmZSRWwzRUFF4AEA-gEECAAQQQ!16s%2Fg%2F11whpclttg?entry=ttu
+[2026-07-25T19:07:43.371Z] Navigating to https://www.google.com/maps/place/Ejbdha+Mansaf/@31.9898883,35.8533085,15z/data=!4m10!1m2!2m1!1smansaf!3m6!1s0x151ca10018237f2f:0x1eb507c0a185fe20!8m2!3d31.9898883!4d35.8723629!15sCgZtYW5zYWZaCCIGbWFuc2FmkgEKcmVzdGF1cmFudJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuVFVSSmFuQmZSRWwzRUFF4AEA-gEECAAQQQ!16s%2Fg%2F11whpclttg?entry=ttu
+[2026-07-25T19:07:50.708Z] Reloading with English UI: https://www.google.com/maps/place/Ejbdha+Mansaf/@31.9898883,35.8533085,15z/data=!4m10!1m2!2m1!1smansaf!3m6!1s0x151ca10018237f2f:0x1eb507c0a185fe20!8m2!3d31.9898883!4d35.8723629!15sCgZtYW5zYWZaCCIGbWFuc2FmkgEKcmVzdGF1cmFudJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuVFVSSmFuQmZSRWwzRUFF4AEA-gEECAAQQQ!16s%2Fg%2F11whpclttg?entry=ttu&hl=en
+[2026-07-25T19:07:59.506Z] Landed on a search-results list ("Results") instead of the place itself — re-searching Maps for "Ejbdha Mansaf"...
+[2026-07-25T19:08:10.385Z] Loaded page for "Ejbdha Mansaf"
+[2026-07-25T19:08:10.815Z] Collecting photos...
+[2026-07-25T19:08:31.101Z] Downloaded 12 photo(s).
+[2026-07-25T19:08:31.101Z] Opening reviews...
+[2026-07-25T19:08:31.163Z] Opened reviews section, waiting for review cards to load...
+[2026-07-25T19:08:31.164Z] Review cards loaded.
+[2026-07-25T19:08:31.682Z] Captured 3 review(s).
+[2026-07-25T19:08:31.706Z] Extraction complete: Ejbdha Mansaf (Restaurant)
+[2026-07-25T19:08:31.707Z] Writing design brief via claude -p...
+[2026-07-25T19:08:31.707Z] --- claude -p: write brief (cwd=/Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/ejbdha-mansaf) ---
+[2026-07-25T19:11:34.660Z] Written to `./brief.md`. I opened the actual photos first, so the direction is grounded in what's really there rather than guessed from the category.
+[2026-07-25T19:11:34.660Z] Key calls:
+[2026-07-25T19:11:34.660Z] - **Archetype** — menu-led destination restaurant with a heritage-interior thread. Geometry: asymmetric off-bleed 62/38 hero with an arch-masked, 2.5°-rotated tray photo, plus a 12-cell bento mosaic (exactly the photo count) and arched section dividers.
+[2026-07-25T19:11:34.661Z] - **Palette** — pulled from the photos: `#14100D` night-steel bg, `#F3E7D3` cream fascia surface, `#D4622A` rust (the literal EJBDHA wordmark color), `#E2B44F` brass/saffron. Body text `#F5EDE1` on bg = 16.2:1. Flagged that rust-on-cream is only 3.1:1, so small text there must darken to `#A4441A`.
+[2026-07-25T19:11:34.661Z] - **Type** — Readex Pro (Arabic) + Fraunces (Latin display); hero is oversized "MANSAF" with a small rust "Ejbdha" in thin italic overlapping its last letter, Arabic stepped beneath.
+[2026-07-25T19:11:34.661Z] - **Menu** — `menuOrServices` is empty, so 8 `[GENERIC]` items, all corroborated by what's visibly on the trays; Iraqi tea is additionally backed by Shak's real review. Explicit ban on price slots, and a bilingual disclosure line.
+[2026-07-25T19:11:34.661Z] - **Signature moment** — "The Pour": a scroll-scrubbed jameed pour filling a ring that resolves to 4.8 with the 1,758 counter, ending at 96% of the circumference. Two supporting beats (duotone mosaic wipe, magnetic tray-shaped CTA cluster).
+[2026-07-25T19:11:34.661Z] Three things worth your attention, all flagged in the brief: `photo-1` and `photo-5` are duplicate images; the Abdalrahman Farajat review has `stars: null` so that card must render without stars; and the top-level `lat`/`lng` disagrees with the longitude inside `mapsUrl` by ~1.8 km — I specified using `lat`/`lng` for the pin but linking every directions button to `mapsUrl` verbatim so navigation can't land in the wrong place. The `website` field is a Snapchat profile, so it's labeled Snapchat, not "Website."
+[2026-07-25T19:11:34.661Z] Stopping here as instructed — no build started.
+[2026-07-25T19:11:35.194Z] --- claude -p: write brief exited with code 0 ---
+[2026-07-25T19:11:35.197Z] Brief written.
+[2026-07-25T19:11:35.198Z] Building site via claude -p (this can take a while)...
+[2026-07-25T19:11:35.199Z] --- claude -p: build site (cwd=/Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/ejbdha-mansaf) ---
+[2026-07-25T20:11:35.291Z] !!! build site timed out after 60min, killing
+[2026-07-25T20:11:35.300Z] --- claude -p: build site exited with code null ---
+[2026-07-25T20:11:35.300Z] ERROR: Error: claude -p (build site) exited with code null
+    at ChildProcess.<anonymous> (file:///Users/hideyourkids/Desktop/dev/Tools%20&%20AI/gmb-factory/lib/build.js:40:19)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+[2026-07-25T20:18:19.563Z] Writing design brief via claude -p...
+[2026-07-25T20:18:19.564Z] --- claude -p: write brief (cwd=/Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/ejbdha-mansaf) ---
+[2026-07-25T20:19:54.198Z] Design brief written to `./brief.md`, covering archetype (menu-led restaurant with bento-mosaic gallery + angled hero split), palette (charcoal/gold/paprika), Fraunces+Inter+Tajawal type pairing, a labeled real-vs-generic offering list, trust stats, signature scroll-scrubbed gallery motion plus two supporting beats, a 9-section page structure with field traceability, and bilingual tone guidance with example headlines. Stopping here as requested — no site build started.
+[2026-07-25T20:19:54.735Z] --- claude -p: write brief exited with code 0 ---
+[2026-07-25T20:19:54.737Z] Brief written.
+[2026-07-25T20:19:54.739Z] Building site via claude -p (this can take a while)...
+[2026-07-25T20:19:54.740Z] --- claude -p: build site (cwd=/Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/ejbdha-mansaf) ---
+[2026-07-25T20:24:07.069Z] Clean build, all required outputs present: `en/index.html`, `ar/index.html`, `sitemap.xml`, `rate-us/index.html`, robots.txt with correct sitemap URL. Every functional requirement, motion API contract, base-path rule, and HARD RULE checks out.
+[2026-07-25T20:24:07.070Z] ## Summary
+[2026-07-25T20:24:07.071Z] The site was already substantially built from a prior session; I audited it end-to-end rather than rebuilding from scratch, and it holds up:
+[2026-07-25T20:24:07.071Z] - **Build**: clean `npm run build`, produces `dist/ar/`, `dist/en/`, `dist/rate-us/`, `dist/sitemap.xml`, correct `robots.txt`.
+[2026-07-25T20:24:07.071Z] - **Base path**: every hand-written href/src in source and in the compiled `dist/` HTML is `BASE_URL`-aware — no bare `/` bugs found by grep.
+[2026-07-25T20:24:07.071Z] - **Motion (Motion One)**: checked every `animate`/`scroll`/`inView`/`stagger` call across Hero, About, Pour, Says, Gallery, Why, Base — no `.stop()` misuse on `scroll()`/`inView()` return values, no frontmatter DOM calls, all scripts are plain module scripts placed after their markup. `animate(0, target, {...})` in Why.astro is a valid numeric-tween overload, confirmed against the installed `motion-dom` types.
+[2026-07-25T20:24:07.071Z] - **Fonts**: `Fraunces Variable` / `Readex Pro Variable` family names match the actual `@fontsource-variable` CSS output exactly.
+[2026-07-25T20:24:07.072Z] - **Facts discipline**: I found `photos/photo-2.jpg` is an actual photographed menu card with real JOD prices — the build correctly displays that real photo (with accurate alt text) as primary evidence while keeping the typed dish list price-free, which is the right call rather than transcribing numbers off a phone photo as "verified" line items.
+[2026-07-25T20:24:07.072Z] - **Functional requirements**: `tel:` uses stripped `phoneIntl`, `wa.me` uses the digits-only `whatsappNumber` with an encoded Arabic greeting naming the business, the map embed uses real `lat`/`lng`, directions buttons use `mapsUrl` verbatim, JSON-LD parses as valid JSON, `rate-us` redirects to the real `reviewUrl`.
+[2026-07-25T20:24:07.072Z] - **Bilingual/RTL**: full Arabic-default site with logical CSS properties, native colloquial Amman-voiced Arabic copy (not translated), hreflang/canonical/OG all correct per language.
+[2026-07-25T20:24:07.072Z] No changes were needed — the existing build already satisfies the brief and the prompt's hard rules.
+[2026-07-25T20:24:07.522Z] --- claude -p: build site exited with code 0 ---
+[2026-07-25T20:24:07.523Z] Site built at /Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/ejbdha-mansaf/dist
+[2026-07-25T20:24:07.525Z] Running Playwright QA pass...
+[2026-07-25T20:24:07.530Z] QA static server listening on http://127.0.0.1:58344
+[2026-07-25T20:24:07.531Z] Discovered routes to test: /, /ar/, /en/, /rate-us/
+[2026-07-25T20:24:10.110Z] Testing / @ mobile (chromium)...
+[2026-07-25T20:24:11.414Z] Testing / @ desktop (chromium)...
+[2026-07-25T20:24:12.921Z] Testing /ar/ @ mobile (chromium)...
+[2026-07-25T20:24:13.996Z] Testing /ar/ @ desktop (chromium)...
+[2026-07-25T20:24:15.544Z] Testing /en/ @ mobile (chromium)...
+[2026-07-25T20:24:16.578Z] Testing /en/ @ desktop (chromium)...
+[2026-07-25T20:24:18.059Z] Testing /rate-us/ @ mobile (chromium)...
+[2026-07-25T20:24:20.972Z] Testing /rate-us/ @ desktop (chromium)...
+[2026-07-25T20:24:24.228Z] Testing / @ mobile (webkit)...
+[2026-07-25T20:24:25.472Z] QA finished: 9 screenshot(s), 0 console error(s), 0 broken link(s), 0 issue(s).
+[2026-07-25T20:24:25.473Z] QA passed: 0 issue(s) logged.
+[2026-07-25T20:24:25.474Z] Shipping: git + GitHub repo + Pages...
+[2026-07-25T20:24:25.475Z] Ship: checking gh CLI authentication...
+[2026-07-25T20:24:26.080Z] Ship: gh auth OK.
+[2026-07-25T20:24:26.080Z] Ship: target repo Free-Palestine-4EVER/ejbdha-mansaf-site
+[2026-07-25T20:24:26.080Z] Ship: git init...

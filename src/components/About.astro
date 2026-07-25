@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import { interiorHeritage, storefrontNight, alt } from '../data/photos';
+import { t, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t[lang];
+const isAr = lang === 'ar';
+---
+
+<section class="ab section grain" id="about">
+  <div class="ab__grid wrap" data-rv-group>
+    <div class="ab__text">
+      <p class="eyebrow rv">{c.about.eyebrow}</p>
+      <h2 class="h2 ab__h2 rv">{c.about.title}</h2>
+      <p class="ab__p ab__p--first rv">{c.about.p1}</p>
+      <p class="ab__p rv">{c.about.p2}</p>
+
+      <div class="ab__stat rv">
+        <span class="ab__stat-num num">{isAr ? '٧' : '7'}</span>
+        <span class="ab__stat-cap">{c.about.stat}</span>
+      </div>
+    </div>
+
+    <div class="ab__plates">
+      <figure class="ab__plate ab__plate--main rv" data-ab-plate>
+        <Image
+          src={interiorHeritage}
+          alt={alt.interiorHeritage[lang]}
+          widths={[420, 700, 1000]}
+          sizes="(min-width: 900px) 34vw, 86vw"
+          loading="lazy"
+          format="webp"
+        />
+      </figure>
+      <figure class="ab__plate ab__plate--sub duo rv" data-ab-plate-sub>
+        <Image
+          src={storefrontNight}
+          alt={alt.storefrontNight[lang]}
+          widths={[320, 560]}
+          sizes="(min-width: 900px) 18vw, 42vw"
+          loading="lazy"
+          format="webp"
+        />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ab {
+    position: relative;
+    background: linear-gradient(180deg, var(--bg), var(--bg-2) 55%, var(--bg));
+    overflow: clip;
+  }
+  .ab__grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  @media (min-width: 900px) {
+    .ab__grid { grid-template-columns: 1fr 0.82fr; gap: clamp(2rem, 6vw, 6rem); }
+  }
+  .ab__text { max-width: 60ch; }
+  .ab__h2 { max-width: 17ch; }
+  .ab__p { font-size: var(--fs-lead); font-weight: 300; color: var(--text-dim); margin: 1.5rem 0 0; max-width: 46ch; }
+  .ab__p--first::first-letter {
+    float: inline-start;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 144, 'wght' 800, 'SOFT' 30, 'WONK' 1;
+    font-size: 3.6em; line-height: 0.78;
+    color: var(--accent);
+    margin-inline-end: 0.09em;
+    margin-block-start: 0.06em;
+  }
+  [dir='rtl'] .ab__p--first::first-letter {
+    font-family: var(--font-ar);
+    font-variation-settings: 'wght' 600;
+    font-size: 2.6em; line-height: 1;
+    margin-block-start: 0.14em;
+  }
+  .ab__stat {
+    display: flex; align-items: baseline; gap: 0.9rem;
+    margin-block-start: clamp(2rem, 5vh, 3rem);
+    padding-block-start: 1.4rem;
+    border-top: 1px solid color-mix(in srgb, var(--accent-2) 25%, transparent);
+    max-width: 26ch;
+  }
+  .ab__stat-num { font-size: clamp(3rem, 7vw, 5rem); color: var(--accent-2); }
+  .ab__stat-cap { font-size: var(--fs-meta); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+  [dir='rtl'] .ab__stat-cap { text-transform: none; letter-spacing: 0.04em; font-size: 0.85rem; }
+
+  .ab__plates { position: relative; }
+  .ab__plate { margin: 0; overflow: hidden; box-shadow: 0 40px 80px -34px rgba(0,0,0,0.9); }
+  .ab__plate :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ab__plate--main {
+    aspect-ratio: 3 / 4;
+    border-radius: 50% 50% 10px 10px / 30% 30% 10px 10px;
+    will-change: transform;
+  }
+  @media (min-width: 900px) {
+    /* off-bleed past the trailing edge */
+    .ab__plate--main { margin-inline-end: calc(var(--pad) * -1); }
+  }
+  .ab__plate--sub {
+    position: absolute;
+    inset-inline-start: clamp(-1rem, -4vw, -3rem);
+    bottom: clamp(-2rem, -5vh, -3.5rem);
+    width: clamp(120px, 34%, 220px);
+    aspect-ratio: 1 / 1.15;
+    border-radius: 49% 49% 8px 8px / 34% 34% 8px 8px;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 34%, transparent);
+    --duo: 0.7;
+    will-change: transform;
+  }
+  /* parallax rides on custom properties so it never fights the reveal transform */
+  .ab__plates .ab__plate--main.is-in { transform: translate3d(0, var(--py, 0px), 0); }
+  .ab__plates .ab__plate--sub.is-in { transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ab__plate--main, .ab__plate--sub { will-change: auto; }
+  }
+</style>
+
+<script>
+  import { scroll } from 'motion';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const section = document.querySelector<HTMLElement>('.ab');
+  const main = document.querySelector<HTMLElement>('[data-ab-plate]');
+  const sub = document.querySelector<HTMLElement>('[data-ab-plate-sub]');
+
+  if (section && main && sub && !reduce) {
+    scroll(
+      (p: number) => {
+        const v = (p - 0.5) * 2; // -1 → 1 across the section
+        main.style.setProperty('--py', `${v * -26}px`);
+        sub.style.setProperty('--py', `${v * 34}px`);
+        sub.style.setProperty('--rot', `${v * -2.4}deg`);
+      },
+      { target: section, offset: ['start end', 'end start'] }
+    );
+  }
+</script>

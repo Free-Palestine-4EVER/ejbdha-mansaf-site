@@ -1,0 +1,74 @@
+{
+  "name": "Ejbdha Mansaf",
+  "nameAr": null,
+  "category": "Restaurant",
+  "categoryAr": null,
+  "phoneLocal": "07 9392 5555",
+  "phoneIntl": "+962 7 9392 5555",
+  "whatsappNumber": "962793925555",
+  "address": "Wasfi At-Tall St., Amman",
+  "addressAr": null,
+  "plusCode": "XVQC+XW Amman",
+  "lat": 31.9898883,
+  "lng": 35.8533085,
+  "hoursRaw": [
+    "Saturday, 9 AM to 1 AM",
+    "Sunday, 9 AM to 1 AM",
+    "Monday, 9 AM to 1 AM",
+    "Tuesday, 9 AM to 1 AM",
+    "Wednesday, 9 AM to 1 AM",
+    "Thursday, 9 AM to 1 AM",
+    "Friday, 9 AM to 1 AM"
+  ],
+  "rating": 4.8,
+  "reviewCount": 1758,
+  "reviews": [
+    {
+      "author": "Abdalrahman Farajat",
+      "stars": null,
+      "text": "One of the best dining experiences in Amman 🇯🇴😍 As a local tour guide, I truly appreciate places like this. …",
+      "relativeTime": "5 months ago"
+    },
+    {
+      "author": "Shak",
+      "stars": 5,
+      "text": "Visited first time today . They serve one of the best mansaf in Amman . Meat quality was too good . Portion of meal is great . Service is exceptional. Chai iraqi was icing on the cake . All in all very positive experience.",
+      "relativeTime": "2 months ago"
+    },
+    {
+      "author": "Alex Ballout",
+      "stars": 4,
+      "text": "The mansaf overall is very good. Jameed is very good, but i think it should be little bit more thick. The meat was perfect. …",
+      "relativeTime": "6 months ago"
+    }
+  ],
+  "photos": [
+    "photos/photo-1.jpg",
+    "photos/photo-2.jpg",
+    "photos/photo-3.jpg",
+    "photos/photo-4.jpg",
+    "photos/photo-5.jpg",
+    "photos/photo-6.jpg",
+    "photos/photo-7.jpg",
+    "photos/photo-8.jpg",
+    "photos/photo-9.jpg",
+    "photos/photo-10.jpg",
+    "photos/photo-11.jpg",
+    "photos/photo-12.jpg"
+  ],
+  "menuOrServices": [],
+  "instagram": null,
+  "facebook": null,
+  "website": "https://www.snapchat.com/add/ejbdha1?share_id=ZKgQLvjcWUk&locale=ar-AE",
+  "placeId": "0x151ca10018237f2f:0x1eb507c0a185fe20",
+  "mapsUrl": "https://www.google.com/maps/place/Ejbdha+Mansaf/@31.9898883,35.8723629,17z/data=!3m1!4b1!4m6!3m5!1s0x151ca10018237f2f:0x1eb507c0a185fe20!8m2!3d31.9898883!4d35.8723629!16s%2Fg%2F11whpclttg?hl=en&entry=ttu&g_ep=EgoyMDI2MDcyMi4wIKXMDSoASAFQAw%3D%3D",
+  "reviewUrl": "https://search.google.com/local/writereview?placeid=0x151ca10018237f2f:0x1eb507c0a185fe20",
+  "missingFields": [
+    "nameAr",
+    "categoryAr",
+    "addressAr",
+    "menuOrServices",
+    "instagram",
+    "facebook"
+  ]
+}
