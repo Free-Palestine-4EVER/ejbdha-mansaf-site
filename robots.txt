@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://Free-Palestine-4EVER.github.io/ejbdha-mansaf-site/sitemap.xml
